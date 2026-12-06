@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 48px auto; padding: 0 16px; color: #1f2328; }
+    input, button { font-size: 16px; padding: 8px 12px; }
+    input { width: 100%; box-sizing: border-box; margin: 8px 0; }
+    button { background: #2da44e; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    #result { margin-top: 16px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Grade Calculator</h1>
+  <p>Enter scores separated by commas. Deployed by GitHub Actions.</p>
+  <input id="scores" placeholder="90, 85, 77">
+  <button onclick="calc()">Calculate</button>
+  <div id="result"></div>
+  <script src="grades.js"></script>
+  <script>
+    function calc() {
+      const out = document.getElementById('result');
+      try {
+        const scores = document.getElementById('scores').value.split(',').map(Number);
+        const avg = average(scores);
+        out.textContent = `Average: ${avg}  Grade: ${letter(avg)}`;
+      } catch (e) {
+        out.textContent = e.message;
+      }
+    }
+  </script>
+</body>
+</html>

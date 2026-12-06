@@ -1,0 +1,12 @@
+{
+  "name": "grades-ci",
+  "version": "1.0.0",
+  "description": "Tiny grade calculator to practice CI/CD with GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js 90 85 77",
+    "test": "node --test --test-reporter=spec",
+    "build": "node scripts/build.js"
+  },
+  "license": "MIT"
+}
